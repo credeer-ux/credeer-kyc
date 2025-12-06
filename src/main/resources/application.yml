@@ -1,1 +1,18 @@
-spring.application.name=credeer-kyc
+spring:
+  application:
+    name: credeer-kyc
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/credeer_kyc
+    username: credeer_kyc
+    password: credeer
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true

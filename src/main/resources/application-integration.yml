@@ -1,0 +1,46 @@
+# Integration service configuration for external APIs
+integration:
+  # Tax Administration Jamaica (TAJ) API
+  taj:
+    enabled: false
+    base-url: https://api.taj.gov.jm
+    api-key: ${TAJ_API_KEY:demo-key}
+    timeout: 30000
+    
+  # Jamaica Postal Service API
+  postal:
+    enabled: false
+    base-url: https://api.jamaicapost.gov.jm
+    api-key: ${POSTAL_API_KEY:demo-key}
+    timeout: 20000
+    
+  # Immigration Department API
+  immigration:
+    enabled: false
+    base-url: https://api.immigration.gov.jm
+    api-key: ${IMMIGRATION_API_KEY:demo-key}
+    timeout: 30000
+    
+  # Island Traffic Authority (ITA) API
+  ita:
+    enabled: false
+    base-url: https://api.ita.gov.jm
+    api-key: ${ITA_API_KEY:demo-key}
+    timeout: 25000
+    
+  # Electoral Office of Jamaica (EOJ) API
+  eoj:
+    enabled: false
+    base-url: https://api.eoj.com.jm
+    api-key: ${EOJ_API_KEY:demo-key}
+    timeout: 30000
+
+# Async configuration for verification processes
+spring:
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 15
+        queue-capacity: 100
+      thread-name-prefix: kyc-verification-

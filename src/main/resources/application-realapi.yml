@@ -1,0 +1,158 @@
+# Real API Integration Configuration
+integration:
+  # Enable real API integrations (set to true for production)
+  government:
+    enabled: false  # Jamaica Government APIs
+  
+  # Tax Administration Jamaica
+  taj:
+    enabled: false
+    base-url: https://services.taj.gov.jm/api
+    api-key: ${TAJ_API_KEY:demo-key}
+    timeout: 30000
+    
+  # Electoral Office of Jamaica
+  eoj:
+    enabled: false
+    base-url: https://eoj.com.jm/api
+    api-key: ${EOJ_API_KEY:demo-key}
+    timeout: 25000
+    
+  # Island Traffic Authority
+  ita:
+    enabled: false
+    base-url: https://ita.gov.jm/api
+    api-key: ${ITA_API_KEY:demo-key}
+    timeout: 25000
+    
+  # Immigration Department (PICA)
+  immigration:
+    enabled: false
+    base-url: https://api.pica.gov.jm
+    api-key: ${IMMIGRATION_API_KEY:demo-key}
+    timeout: 30000
+    
+  # Jamaica Postal Corporation
+  postal:
+    enabled: false
+    base-url: https://api.jamaicapost.gov.jm
+    api-key: ${POSTAL_API_KEY:demo-key}
+    timeout: 20000
+
+  # Third-party verification services
+  
+  # Trulioo GlobalGateway (Identity Verification)
+  trulioo:
+    enabled: false
+    base-url: https://api.globaldatacompany.com
+    api-key: ${TRULIOO_API_KEY:}
+    timeout: 15000
+    
+  # Jumio (Document + Biometric Verification)
+  jumio:
+    enabled: false
+    base-url: https://netverify.com/api
+    api-token: ${JUMIO_API_TOKEN:}
+    api-secret: ${JUMIO_API_SECRET:}
+    timeout: 30000
+    
+  # Onfido (AI Identity Verification)
+  onfido:
+    enabled: false
+    base-url: https://api.onfido.com/v3.6
+    api-key: ${ONFIDO_API_KEY:}
+    timeout: 25000
+    
+  # AWS Services
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    access-key: ${AWS_ACCESS_KEY:}
+    secret-key: ${AWS_SECRET_KEY:}
+    textract:
+      enabled: false
+      confidence-threshold: 0.8
+    
+  # Twilio Verify (SMS Verification)
+  twilio:
+    enabled: false
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    verify-sid: ${TWILIO_VERIFY_SID:}
+    
+  # Google Cloud APIs
+  google:
+    enabled: false
+    credentials-path: ${GOOGLE_CREDENTIALS_PATH:}
+    vision:
+      confidence-threshold: 0.85
+
+# API Rate Limiting
+api:
+  rate-limit:
+    enabled: true
+    requests-per-minute: 100
+    burst-capacity: 20
+
+# Circuit Breaker Configuration
+resilience4j:
+  circuitbreaker:
+    instances:
+      trulioo:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+      jumio:
+        register-health-indicator: true
+        sliding-window-size: 10
+        failure-rate-threshold: 60
+        wait-duration-in-open-state: 60s
+      government-apis:
+        register-health-indicator: true
+        sliding-window-size: 5
+        failure-rate-threshold: 40
+        wait-duration-in-open-state: 120s
+
+# Retry Configuration
+  retry:
+    instances:
+      api-calls:
+        max-attempts: 3
+        wait-duration: 1s
+        exponential-backoff-multiplier: 2
+
+# Timeout Configuration  
+  timelimiter:
+    instances:
+      api-calls:
+        timeout-duration: 30s
+        cancel-running-future: true
+
+# Monitoring and Metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: credeer-kyc-api
+      environment: ${ENVIRONMENT:dev}
+
+# Logging Configuration
+logging:
+  level:
+    com.credeer.kyc.integration.realapi: DEBUG
+    org.springframework.web.client: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+  file:
+    path: logs/
+    name: kyc-api-integration.log

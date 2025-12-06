@@ -1,2 +1,7 @@
-package com.credeer.kyc.user;public enum KYCStatus {
+package com.credeer.kyc.user;
+
+public enum KYCStatus {
+    VERIFIED,
+    PENDING,
+    REJECTED
 }
