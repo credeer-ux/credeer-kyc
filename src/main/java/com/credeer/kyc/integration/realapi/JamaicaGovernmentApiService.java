@@ -45,7 +45,8 @@ public class JamaicaGovernmentApiService {
     
     @Value("${integration.government.enabled:false}")
     private boolean governmentApisEnabled;
-    
+
+
     /**
      * Verify TRN with Tax Administration Jamaica (TAJ)
      * Real API endpoint: https://services.taj.gov.jm/api/v1/trn/verify
